@@ -1,0 +1,9 @@
+{
+  "market": "Houston",
+  "state": "TX",
+  "counties": ["Harris", "Fort Bend", "Montgomery", "Brazoria", "Galveston", "Liberty", "Waller", "Chambers", "Austin"],
+  "zip_prefixes": ["770", "772", "773", "774", "775"],
+  "search_names": ["Houston"],
+  "min_units": 10,
+  "contact": ""
+}
