@@ -6,7 +6,7 @@
 
 The layout is fixed so every run looks the same: totals, read-this-first, what changed,
 a by-county table, then the four lists, each split by county with one bullet per deal.
-Every bullet names the lender and who to call. Inline styles only, so it survives email.
+Every bullet names the owner, the lender and who to call. Inline styles only, so it survives email.
 """
 import html
 import json
@@ -57,6 +57,10 @@ def bullet(r):
     parts = [f'<b>{e(r["property"])}</b>{new}, {e(where)}, {e(units_text(r.get("units")))}.']
     if r.get("summary"):
         parts.append(e(r["summary"].rstrip(".")) + ".")
+    owner, entity = r.get("owner"), r.get("borrower")
+    if owner and entity and entity.lower() not in owner.lower():
+        owner += f" (borrowing entity: {entity})"
+    parts.append(f"<b>Owner:</b> {e((owner or entity or 'not found').rstrip('.'))}.")
     lender = r.get("lender") or "not found"
     if r.get("balance"):
         lender += f', {r["balance"]}'
@@ -69,7 +73,8 @@ def bullet(r):
 
 
 def build(d):
-    buckets = {k: d.get("buckets", {}).get(k, []) for k, _, _ in SECTIONS}
+    raw = d.get("buckets", {})
+    buckets = {k: raw.get(k) or (raw.get("delinquent_special_servicing", []) if k == "delinquent" else []) for k, _, _ in SECTIONS}
     total = sum(len(v) for v in buckets.values())
     market = d.get("market", "Market")
     title = d.get("title") or f"{market} Distress List"

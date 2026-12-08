@@ -50,9 +50,18 @@ A partial answer is incomplete. Never say the market was checked "everywhere" un
 - Merge duplicates. One property can appear as a posting and a CMBS loan, or in several CMBS trusts.
 
 ## Build the list
-For each property: name, address, submarket, county, units, year built, bucket(s), the distress detail (sale date and notice number for postings; days delinquent, special-servicer transfer date, REO date, or the watchlist triggers for loans), borrower entity, lender / trust / servicer, original and current loan balance, maturity, who to call, and the source link. Add one line of context when public news exists.
+For each property: name, address, submarket, county, units, year built, bucket(s), the distress detail (sale date and notice number for postings; days delinquent, special-servicer transfer date, REO date, or the watchlist triggers for loans), the owner (the ownership group and the borrowing entity), lender / trust / servicer, original and current loan balance, maturity, who to call, and the source link. Add one line of context when public news exists.
 
 Order: Foreclosure postings, REO, Delinquent / special servicing, Watchlist. Sort each by units, largest first. A property in more than one bucket goes under its most severe bucket, with its other buckets named.
+
+### Owner
+Every property names its owner, and that means two things: the borrowing entity on the loan or the deed (usually a one-property LLC such as "Example Owner LLC") and the ownership group behind it (the sponsor, the company a broker would name). The LLC alone tells the reader little, so find the group:
+- **Owner of record**: the county appraisal district or assessor. Note the mailing address on the tax roll; it is often the sponsor's office.
+- **CMBS loans**: the trust's prospectus (form 424B2 on SEC EDGAR) names the borrower sponsor and the guarantor for its larger loans. Search the prospectus for the property name.
+- **Foreclosure notices**: the notice names the borrower, and the deed of trust names who signed for it.
+- **State business registry** (the Secretary of State's public search): the LLC's managers, officers and registered address. Use it only when the search is public and free; never create an account.
+- **News, the property's own website and the management company** often name the group outright.
+- Write the group in `owner` and the LLC in `borrower`. If only the LLC is found, put it in `borrower`, leave `owner` out, and say "ownership group not found" in `detail`. Never guess a sponsor from a similar name, and never look up anyone's personal phone or home address.
 
 ### Lender and who to call
 Every property names its lender in plain words and a contact. A trust name alone ("BBCMS 2023-5C23") does not read as a lender to most people, so write "BBCMS Mortgage Trust 2023-5C23 (a CMBS trust)".
@@ -86,7 +95,7 @@ Save three files in `lists/`, named with the run date:
         "summary": "Posted for the Feb 3 sale. In special servicing since 07/2025",
         "lender": "BBCMS Mortgage Trust 2023-5C23 (a CMBS trust)", "balance": "$54.0M",
         "contact": "Special servicer Example Servicing LLC, Jane Doe, jdoe@example.com",
-        "borrower": "Example Owner LLC", "detail": "the full note, as long as needed",
+        "owner": "Example Capital Group", "borrower": "Example Owner LLC", "detail": "the full note, as long as needed",
         "source": "https://link-to-the-public-record"
       }
     ],
@@ -95,7 +104,7 @@ Save three files in `lists/`, named with the run date:
 }
 ```
    `summary` is one or two short sentences: it is all the email shows for that deal. `units` is a whole number, or `null` when not found. `county` is `"not found"` when the source does not say. Leave out `compared_with` and `changes` on a first run.
-2. `<YYYY-MM-DD>.html`, the report. Build it with `python tools/build_report.py`. Never write this file by hand and never change its layout: totals, read this first, what changed, the by-county table, then the four lists, each split by county with one bullet per deal showing the lender and who to call.
+2. `<YYYY-MM-DD>.html`, the report. Build it with `python tools/build_report.py`. Never write this file by hand and never change its layout: totals, read this first, what changed, the by-county table, then the four lists, each split by county with one bullet per deal showing the owner, the lender and who to call.
 3. `<YYYY-MM-DD>.md`, the same list as plain text with the full detail on every deal.
 
 ### Deliver it

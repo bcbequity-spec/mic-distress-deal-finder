@@ -11,7 +11,7 @@ One list, in four buckets:
 3. **Delinquent / special servicing**: loans 30+ days late or handed to a special servicer.
 4. **Watchlist**: loans showing early trouble, such as low debt coverage, low occupancy or a maturity inside 12 months.
 
-Each deal shows the property, city, units, what is wrong, the lender and loan balance, who to call, and a link to the source document.
+Each deal shows the property, city, units, what is wrong, the owner, the lender and loan balance, who to call, and a link to the source document.
 
 The list arrives as a designed report you can read in a browser or have Claude email to you: totals at the top, what changed since last time, a by-county table, then the four lists, each split by county with one bullet per deal.
 
